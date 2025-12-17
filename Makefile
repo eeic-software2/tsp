@@ -21,10 +21,10 @@ all: $(TARGET) $(GENCITY)
 $(BINDIR):
 	mkdir -p $(BINDIR)
 
-$(TARGET): $(BINDIR) $(OBJS)
+$(TARGET): $(OBJS) | $(BINDIR)
 	$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS) $(LDLIBS)
 
-$(GENCITY): $(BINDIR) data/gencity.c
+$(GENCITY): data/gencity.c | $(BINDIR)
 	$(CC) -o $@ $^
 
 .PHONY: tmpclean clean
