@@ -18,10 +18,13 @@ GENCITY = $(BINDIR)/gencity
 
 all: $(TARGET) $(GENCITY)
 
-$(TARGET): $(OBJS)
+$(BINDIR):
+	mkdir -p $(BINDIR)
+
+$(TARGET): $(BINDIR) $(OBJS)
 	$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS) $(LDLIBS)
 
-$(GENCITY): data/gencity.c
+$(GENCITY): $(BINDIR) data/gencity.c
 	$(CC) -o $@ $^
 
 .PHONY: tmpclean clean
